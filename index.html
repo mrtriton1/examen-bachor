@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Examen Bachor — Plateforme d'épreuves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0f3d3e;--green-700:#0c302f;--green-300:#2f6b69;--gold:#e0a458;--gold-deep:#c9863a;
+    --cream:#faf6ef;--cream-2:#f1e9da;--ink:#1a2421;--muted:#5c6b66;--line:#e3dccd;
+    --danger:#b3402f;--ok:#2f7d4f;--shadow:0 18px 40px -22px rgba(15,61,62,.55);--radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Manrope",-apple-system,sans-serif;
+    background:radial-gradient(900px 500px at 100% -10%, rgba(224,164,88,.14), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(15,61,62,.10), transparent 60%),var(--cream);
+    color:var(--ink);line-height:1.55;min-height:100vh;}
+  h1,h2,h3{font-family:"Bricolage Grotesque",serif;line-height:1.05;margin:0 0 .4em}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .navin{display:flex;align-items:center;gap:14px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:800;font-family:"Bricolage Grotesque";font-size:1.18rem;color:var(--green)}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:.95rem;box-shadow:var(--shadow)}
+  .navlinks{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .navlinks button{font-size:.86rem}
+  .pill{background:var(--gold);color:#3a2710;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700;margin-left:5px}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:11px;padding:11px 18px;font-weight:600;font-size:.95rem;transition:.18s;color:var(--ink);background:transparent}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:var(--shadow)}
+  .btn-primary:hover{background:var(--green-700);transform:translateY(-1px)}
+  .btn-gold{background:var(--gold);color:#3a2710}
+  .btn-gold:hover{background:var(--gold-deep);transform:translateY(-1px)}
+  .btn-ghost{background:#fff;border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--green-300)}
+  .btn-link{padding:6px 8px;color:var(--green-300);text-decoration:underline;background:none}
+  .btn-sm{padding:7px 12px;font-size:.85rem;border-radius:9px}
+  .btn-danger{background:#fff;border:1px solid var(--danger);color:var(--danger)}
+  .btn-danger:hover{background:var(--danger);color:#fff}
+  section.view{display:none;padding:30px 0 70px;animation:fade .35s ease}
+  section.view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .card+.card{margin-top:18px}
+  .lead{color:var(--muted);font-size:1.02rem}
+  .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:700;color:var(--gold-deep)}
+  .hero{position:relative;overflow:hidden;border-radius:24px;padding:54px 36px;background:linear-gradient(135deg,var(--green),var(--green-700));color:#fff;box-shadow:var(--shadow)}
+  .hero h1{font-size:clamp(2rem,5vw,3.1rem);color:#fff}
+  .hero .gold{color:var(--gold)}
+  .hero p{max-width:60ch;color:#dfe9e6;font-size:1.05rem}
+  .hero .grain{position:absolute;inset:0;opacity:.5;background:radial-gradient(circle at 80% 10%, rgba(224,164,88,.25),transparent 45%)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;position:relative}
+  .confid{margin-top:20px;border-left:3px solid var(--gold);background:var(--cream);color:var(--ink);padding:14px 16px;border-radius:10px;font-size:.92rem}
+  label{display:block;font-weight:600;font-size:.86rem;margin:14px 0 5px}
+  input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;font-family:inherit;font-size:.96rem;background:var(--cream);color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--green-300);background:#fff;box-shadow:0 0 0 3px rgba(47,107,105,.12)}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;font-weight:500}
+  .check input{width:auto;margin-top:3px}
+  .err{color:var(--danger);font-size:.85rem;margin-top:10px;min-height:1em}
+  .formhead{margin-bottom:6px}
+  .grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:720px){.g3,.g2{grid-template-columns:1fr}}
+  .choice{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left;font-weight:600;transition:.18s;display:flex;flex-direction:column;gap:6px}
+  .choice:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .choice .big{font-family:"Bricolage Grotesque";font-size:1.3rem;color:var(--green)}
+  .choice small{color:var(--muted);font-weight:500}
+  .grouphead{margin:22px 0 8px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+  .subj{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:600;text-align:left;transition:.15s}
+  .subj:hover{border-color:var(--green);background:var(--cream)}
+  .exam{border:2px solid var(--line);border-radius:16px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:8px}
+  .exam .price{font-family:"Bricolage Grotesque";font-size:1.9rem;color:var(--green)}
+  .exam .price b{color:var(--gold-deep)}
+  .exam.add{border-color:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .total{font-family:"Bricolage Grotesque";font-size:1.6rem;color:var(--green)}
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .toggle button{padding:6px 10px;font-size:.8rem;border-radius:0;background:#fff}
+  .toggle button.on{background:var(--green);color:#fff}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+  .b-wait{background:#fbeede;color:#8a5a16}.b-pay{background:#dcefe1;color:#1f6b41}.b-sent{background:#dde8ff;color:#274c9c}
+  .b-done{background:#e6e1ff;color:#4b3a9c}.b-cancel{background:#ffe0db;color:#9c2f1f}
+  .pay-opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:13px;padding:14px 16px;cursor:pointer;font-weight:600;background:#fff;transition:.15s}
+  .pay-opt:hover{border-color:var(--green-300)}.pay-opt.sel{border-color:var(--green);background:var(--cream)}
+  .pay-opt .ic{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-size:1.1rem;color:#fff}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px}
+  .backrow{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .crumbs{font-size:.82rem;color:var(--muted);margin-bottom:6px}.crumbs b{color:var(--green)}
+  .note{font-size:.82rem;color:var(--muted);background:var(--cream-2);border-radius:10px;padding:10px 13px;margin-top:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat .n{font-family:"Bricolage Grotesque";font-size:1.7rem;color:var(--green)}
+  .stat .l{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap navin">
+    <div class="logo" onclick="navigate('home')"><span class="dot">EB</span> Examen Bachor</div>
+    <nav class="navlinks" id="navlinks"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view active" id="home">
+    <div class="hero">
+      <div class="grain"></div>
+      <div class="eyebrow" style="color:var(--gold)">Préparation aux examens · Cameroun</div>
+      <h1>Bienvenue sur <span class="gold">Examen Bachor</span></h1>
+      <p>Une plateforme créée pour aider les élèves à mieux se préparer aux examens à venir grâce à des épreuves bien organisées selon leur niveau, leur série et leurs matières.</p>
+      <div class="hero-cta">
+        <button class="btn-gold" onclick="navigate('signup')">Créer un compte</button>
+        <button class="btn-ghost" onclick="navigate('login')">Se connecter</button>
+        <button class="btn-primary" onclick="startOrder()">Commander une épreuve</button>
+      </div>
+      <div class="confid"><b>Confidentialité —</b> Chaque épreuve disponible sur Examen Bachor est strictement confidentielle. Les utilisateurs ne doivent pas partager les épreuves reçues. Toute personne intéressée doit créer son propre compte et commander ses propres épreuves. En cas de partage frauduleux, le service pourra être suspendu et les commandes annulées.</div>
+    </div>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card"><h3>1. Choisis ton parcours</h3><p class="lead">Niveau, série puis matières — tout est organisé clairement.</p></div>
+      <div class="card"><h3>2. Compose ton panier</h3><p class="lead">Épreuve simple ou avec corrigé, autant de matières que tu veux.</p></div>
+      <div class="card"><h3>3. Reçois par WhatsApp</h3><p class="lead">Après confirmation du paiement, tes épreuves arrivent sur ton numéro.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="signup">
+    <div class="card" style="max-width:520px;margin:0 auto">
+      <div class="eyebrow">Inscription</div><h2 class="formhead">Créer un compte</h2>
+      <p class="lead">Crée ton compte pour commander tes épreuves.</p>
+      <label>Nom complet *</label><input id="su_name" placeholder="Ex : Jean Mballa" />
+      <label>Numéro WhatsApp *</label><input id="su_phone" placeholder="Ex : 6 90 00 00 00" />
+      <label>Mot de passe *</label><input id="su_pass" type="password" placeholder="••••••••" />
+      <label>Confirmation du mot de passe *</label><input id="su_pass2" type="password" placeholder="••••••••" />
+      <label>Adresse e-mail (facultative)</label><input id="su_email" type="email" placeholder="exemple@mail.com" />
+      <div class="err" id="su_err"></div>
+      <button class="btn-primary" style="width:100%;margin-top:8px" onclick="doSignup()">Créer mon compte</button>
+      <div style="text-align:center;margin-top:10px"><button class="btn-link" onclick="navigate('login')">J'ai déjà un compte — Se connecter</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="reception">
+    <div class="card" style="max-width:560px;margin:0 auto">
+      <div class="eyebrow">Étape suivante</div><h2 class="formhead">Informations de réception</h2>
+      <p class="lead">Indique où tu souhaites recevoir tes épreuves.</p>
+      <label>Nom du destinataire *</label><input id="rc_name" placeholder="Nom de la personne qui reçoit" />
+      <label>Numéro WhatsApp qui recevra les épreuves *</label><input id="rc_phone" placeholder="Ex : 6 90 00 00 00" />
+      <label>Numéro secondaire (si le premier est indisponible)</label><input id="rc_phone2" placeholder="Numéro de secours" />
+      <label class="check"><input type="checkbox" id="rc_accept" />
+        <span>J'accepte les règles du site. Je m'engage à ne pas partager les épreuves reçues et à inviter les autres élèves à s'inscrire eux-mêmes sur Examen Bachor.</span></label>
+      <div class="err" id="rc_err"></div>
+      <button class="btn-primary" style="width:100%;margin-top:12px" onclick="saveReception()">Continuer</button>
+    </div>
+  </section>
+
+  <section class="view" id="login">
+    <div class="card" style="max-width:480px;margin:0 auto">
+      <div class="eyebrow">Connexion</div><h2 class="formhead">Se connecter</h2>
+      <label>Numéro WhatsApp ou e-mail</label><input id="lg_id" placeholder="Numéro WhatsApp ou e-mail" />
+      <label>Mot de passe</label><input id="lg_pass" type="password" placeholder="••••••••" />
+      <div class="err" id="lg_err"></div>
+      <button class="btn-primary" style="width:100%;margin-top:8px" onclick="doLogin()">Se connecter</button>
+      <div style="display:flex;justify-content:space-between;margin-top:10px">
+        <button class="btn-link" onclick="navigate('signup')">Créer un compte</button>
+        <button class="btn-link" onclick="forgot()">Mot de passe oublié</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="level">
+    <div class="crumbs">Commande</div><h2>Choisis ton niveau</h2><p class="lead">Sélectionne le niveau de l'élève.</p>
+    <div class="grid g3" style="margin-top:18px" id="levelGrid"></div>
+  </section>
+
+  <section class="view" id="series">
+    <div class="backrow"><button class="btn-ghost btn-sm" onclick="navigate('level')">← Niveau</button></div>
+    <div class="crumbs" id="cr_series"></div><h2>Choisis ta série</h2><div id="seriesWrap"></div>
+  </section>
+
+  <section class="view" id="subjects">
+    <div class="backrow"><button class="btn-ghost btn-sm" onclick="navigate('series')">← Série</button></div>
+    <div class="crumbs" id="cr_subjects"></div><h2>Choisis une matière</h2>
+    <p class="lead">Clique sur une matière pour voir les épreuves disponibles.</p>
+    <div class="grid g3" style="margin-top:18px" id="subjectGrid"></div>
+  </section>
+
+  <section class="view" id="exam">
+    <div class="backrow"><button class="btn-ghost btn-sm" onclick="navigate('subjects')">← Matières</button></div>
+    <div class="crumbs" id="cr_exam"></div><h2 id="examTitle">Type d'épreuve</h2>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="exam"><div class="eyebrow">Épreuve simple</div><div class="price">1 700 <b>FCFA</b></div>
+        <small style="color:var(--muted)">Contenu : Sujet uniquement</small>
+        <button class="btn-primary" style="margin-top:auto" onclick="addToCart('simple')">Ajouter au panier</button></div>
+      <div class="exam add"><div class="eyebrow">Épreuve avec corrigé</div><div class="price">2 100 <b>FCFA</b></div>
+        <small style="color:var(--muted)">Contenu : Sujet + corrigé</small>
+        <button class="btn-gold" style="margin-top:auto" onclick="addToCart('corrige')">Ajouter au panier</button></div>
+    </div>
+    <div class="note" id="examAdded" style="display:none"></div>
+  </section>
+
+  <section class="view" id="cart"><h2>Mon panier</h2><div class="card" id="cartCard"></div></section>
+
+  <section class="view" id="payment">
+    <div class="backrow"><button class="btn-ghost btn-sm" onclick="navigate('cart')">← Panier</button></div>
+    <h2>Moyen de paiement</h2><p class="lead">Choisis comment tu veux payer ta commande.</p>
+    <div class="grid g2" id="payGrid" style="margin-top:16px"></div>
+    <div class="card" id="paySummary" style="margin-top:18px;display:none"></div>
+  </section>
+
+  <section class="view" id="confirm">
+    <div class="card" style="max-width:560px;margin:0 auto;text-align:center">
+      <div class="dot" style="width:54px;height:54px;border-radius:14px;margin:0 auto 14px;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:1.6rem">✓</div>
+      <h2>Commande enregistrée</h2>
+      <p class="lead">Votre commande a été enregistrée. Après confirmation du paiement, vos épreuves seront envoyées sur le numéro WhatsApp indiqué.</p>
+      <div class="note" id="confRef"></div>
+      <button class="btn-gold" style="width:100%;margin-top:16px" id="waBtn">Envoyer ma commande sur WhatsApp</button>
+      <div style="margin-top:10px"><button class="btn-link" onclick="navigate('history')">Voir mon historique</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="history"><h2>Mon historique</h2><div id="historyWrap"></div></section>
+
+  <section class="view" id="adminLogin">
+    <div class="card" style="max-width:420px;margin:0 auto">
+      <div class="eyebrow">Espace réservé</div><h2 class="formhead">Administrateur</h2>
+      <label>Identifiant</label><input id="ad_user" placeholder="admin" />
+      <label>Mot de passe</label><input id="ad_pass" type="password" placeholder="••••••••" />
+      <div class="err" id="ad_err"></div>
+      <button class="btn-primary" style="width:100%;margin-top:8px" onclick="adminLogin()">Entrer</button>
+    </div>
+  </section>
+
+  <section class="view" id="admin">
+    <h2>Espace administrateur</h2>
+    <div class="grid g3" id="adminStats" style="margin:8px 0 20px"></div>
+    <div class="card"><h3>Commandes</h3>
+      <input id="ad_search" placeholder="Rechercher par nom ou numéro…" oninput="renderAdminFilter()" style="margin-bottom:12px" />
+      <div style="overflow-x:auto"><div id="adminOrders"></div></div></div>
+    <div class="card"><h3>Utilisateurs inscrits</h3><div style="overflow-x:auto"><div id="adminUsers"></div></div></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Examen Bachor · Plateforme d'épreuves pour les élèves du Cameroun</div></footer>
+
+<script>
+const ADMIN_WHATSAPP = "18145936943"; // +1 (814) 593-6943
+const PRICES = { simple:1700, corrige:2100 };
+let TOKEN = localStorage.getItem('eb_token') || null;
+let ADMIN_TOKEN = localStorage.getItem('eb_admin') || null;
+const state = { user:null, reception:null, level:null, serie:null, cart:[], payMethod:null, adminData:null };
+
+/* ---------- API ---------- */
+async function api(path, {method='GET', body, admin=false}={}){
+  const headers={'Content-Type':'application/json'};
+  const t = admin ? ADMIN_TOKEN : TOKEN;
+  if(t) headers.Authorization='Bearer '+t;
+  const res = await fetch(path,{method,headers,body:body?JSON.stringify(body):undefined});
+  let data={}; try{data=await res.json();}catch(e){}
+  if(!res.ok) throw new Error(data.error||'Une erreur est survenue.');
+  return data;
+}
+
+/* ---------- DONNÉES MATIÈRES ---------- */
+const LANG_SERIES={"Terminale A4 Allemand":"Allemand","Terminale A4 Espagnol":"Espagnol","Terminale A4 Arabe":"Arabe","Terminale A4 Chinois":"Chinois","Terminale A4 Italien":"Italien","Terminale A4 Latin":"Latin","Terminale A4 Japonais":"Japonais"};
+function litSubjects(lang){return ["Philosophie","Français","Littérature","Anglais",lang,"Histoire","Géographie","ECM","Mathématiques","Informatique","SVT"];}
+const SUBJECTS={
+  "Terminale C":["Mathématiques","Physique","Chimie","SVT","Philosophie","Français","Anglais","Histoire","Géographie","ECM","Informatique"],
+  "Terminale D":["SVT","Mathématiques","Physique","Chimie","Philosophie","Français","Anglais","Histoire","Géographie","ECM","Informatique"],
+  "Terminale TI":["Informatique","Mathématiques","Physique","Chimie","Philosophie","Français","Anglais","Histoire","Géographie","ECM"]
+};
+Object.keys(LANG_SERIES).forEach(s=>SUBJECTS[s]=litSubjects(LANG_SERIES[s]));
+const SERIES_GROUPS={"Série littéraire":Object.keys(LANG_SERIES),"Série scientifique":["Terminale C","Terminale D","Terminale TI"]};
+
+/* ---------- NAVIGATION ---------- */
+function navigate(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el=document.getElementById(view); if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  if(view==='level') renderLevels();
+  if(view==='series') renderSeries();
+  if(view==='subjects') renderSubjects();
+  if(view==='cart') renderCart();
+  if(view==='payment') renderPayment();
+  if(view==='history') renderHistory();
+  if(view==='admin') loadAdmin();
+  renderNav();
+}
+function renderNav(){
+  const n=document.getElementById('navlinks');
+  let h='<button class="btn-link" onclick="navigate(\'home\')">Accueil</button>';
+  if(state.user){
+    const c=state.cart.length;
+    h+=`<button class="btn-ghost btn-sm" onclick="navigate('cart')">Panier${c?`<span class="pill">${c}</span>`:''}</button>`;
+    h+='<button class="btn-link" onclick="navigate(\'history\')">Historique</button>';
+    h+=`<button class="btn-link" onclick="logout()">Déconnexion (${state.user.name.split(' ')[0]})</button>`;
+  }else{ h+='<button class="btn-link" onclick="navigate(\'login\')">Connexion</button>'; }
+  if(ADMIN_TOKEN) h+='<button class="btn-gold btn-sm" onclick="navigate(\'admin\')">Admin</button>';
+  else h+='<button class="btn-link" onclick="navigate(\'adminLogin\')">Admin</button>';
+  n.innerHTML=h;
+}
+
+/* ---------- AUTH ---------- */
+async function doSignup(){
+  const e=document.getElementById('su_err');e.textContent='';
+  const name=val('su_name'),phone=val('su_phone'),p=val('su_pass'),p2=val('su_pass2'),email=val('su_email');
+  if(!name||!phone||!p){e.textContent='Nom, numéro WhatsApp et mot de passe sont obligatoires.';return;}
+  if(p!==p2){e.textContent='Les mots de passe ne correspondent pas.';return;}
+  try{
+    const d=await api('/api/register',{method:'POST',body:{name,phone,password:p,email}});
+    TOKEN=d.token; localStorage.setItem('eb_token',TOKEN); state.user=d.user; state.reception=null;
+    navigate('reception');
+  }catch(err){e.textContent=err.message;}
+}
+async function doLogin(){
+  const e=document.getElementById('lg_err');e.textContent='';
+  const identifier=val('lg_id'),password=val('lg_pass');
+  try{
+    const d=await api('/api/login',{method:'POST',body:{identifier,password}});
+    TOKEN=d.token; localStorage.setItem('eb_token',TOKEN); state.user=d.user; state.reception=d.reception;
+    document.getElementById('lg_pass').value='';
+    navigate(state.reception?'level':'reception');
+  }catch(err){e.textContent=err.message;}
+}
+function forgot(){alert("Récupération du mot de passe : contacte l'administrateur par WhatsApp pour réinitialiser ton accès.");}
+function logout(){TOKEN=null;state.user=null;state.reception=null;state.cart=[];localStorage.removeItem('eb_token');navigate('home');}
+async function saveReception(){
+  const e=document.getElementById('rc_err');e.textContent='';
+  const name=val('rc_name'),phone=val('rc_phone'),phone2=val('rc_phone2'),ok=document.getElementById('rc_accept').checked;
+  if(!name||!phone){e.textContent='Le nom et le numéro de réception sont obligatoires.';return;}
+  if(!ok){e.textContent='Tu dois accepter les règles pour continuer.';return;}
+  try{ await api('/api/reception',{method:'POST',body:{name,phone,phone2}}); state.reception={name,phone,phone2}; navigate('level'); }
+  catch(err){e.textContent=err.message;}
+}
+function startOrder(){ if(!state.user){navigate('signup');return;} if(!state.reception){navigate('reception');return;} navigate('level'); }
+
+/* ---------- PARCOURS ---------- */
+function renderLevels(){
+  document.getElementById('levelGrid').innerHTML=['Seconde','Première','Terminale'].map(l=>
+    `<button class="choice" onclick="pickLevel('${l}')"><span class="big">${l}</span><small>Niveau ${l}</small></button>`).join('');
+}
+function pickLevel(l){state.level=l;state.serie=null;navigate('series');}
+function renderSeries(){
+  document.getElementById('cr_series').innerHTML=`Niveau : <b>${state.level||'—'}</b>`;
+  let h='';
+  for(const[group,list] of Object.entries(SERIES_GROUPS)){
+    h+=`<div class="grouphead">${group}</div><div class="grid g3">`;
+    h+=list.map(s=>`<button class="choice" onclick="pickSerie('${s}')"><span class="big">${s.replace('Terminale ','')}</span><small>${s}</small></button>`).join('');
+    h+='</div>';
+  }
+  document.getElementById('seriesWrap').innerHTML=h;
+}
+function pickSerie(s){state.serie=s;navigate('subjects');}
+function renderSubjects(){
+  document.getElementById('cr_subjects').innerHTML=`Niveau : <b>${state.level}</b> · Série : <b>${state.serie}</b>`;
+  document.getElementById('subjectGrid').innerHTML=(SUBJECTS[state.serie]||[]).map(m=>`<button class="subj" onclick="pickSubject('${m}')">${m}</button>`).join('');
+}
+let currentSubject=null;
+function pickSubject(m){
+  currentSubject=m;
+  document.getElementById('cr_exam').innerHTML=`Série : <b>${state.serie}</b> · Matière : <b>${m}</b>`;
+  document.getElementById('examTitle').textContent='Épreuve — '+m;
+  document.getElementById('examAdded').style.display='none';
+  navigate('exam');
+}
+function addToCart(type){
+  state.cart.push({serie:state.serie,matiere:currentSubject,type});
+  const box=document.getElementById('examAdded');box.style.display='block';
+  box.innerHTML=`✓ <b>${currentSubject}</b> (${type==='simple'?'épreuve simple':'avec corrigé'}) ajouté. 
+    <button class="btn-link" onclick="navigate('subjects')">Autre matière</button> · 
+    <button class="btn-link" onclick="navigate('cart')">Voir le panier</button>`;
+  renderNav();
+}
+
+/* ---------- PANIER ---------- */
+function cartTotal(){return state.cart.reduce((s,i)=>s+PRICES[i.type],0);}
+function renderCart(){
+  const c=document.getElementById('cartCard');
+  if(!state.cart.length){c.innerHTML=`<div class="empty">Ton panier est vide.<br><button class="btn-primary" style="margin-top:14px" onclick="startOrder()">Commander une épreuve</button></div>`;return;}
+  let rows=state.cart.map((it,i)=>`<tr>
+      <td><b>${it.matiere}</b><br><small style="color:var(--muted)">${it.serie}</small></td>
+      <td><span class="toggle">
+        <button class="${it.type==='simple'?'on':''}" onclick="setType(${i},'simple')">Simple</button>
+        <button class="${it.type==='corrige'?'on':''}" onclick="setType(${i},'corrige')">Corrigé</button></span></td>
+      <td>${PRICES[it.type].toLocaleString('fr-FR')} FCFA</td>
+      <td><button class="btn-danger btn-sm" onclick="removeItem(${i})">Retirer</button></td></tr>`).join('');
+  c.innerHTML=`<div class="crumbs">Niveau : <b>${state.level||'—'}</b></div>
+    <table><thead><tr><th>Matière</th><th>Type</th><th>Prix</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:12px">
+      <div>Montant total<br><span class="total">${cartTotal().toLocaleString('fr-FR')} FCFA</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-ghost" onclick="navigate('subjects')">+ Ajouter une matière</button>
+        <button class="btn-primary" onclick="navigate('payment')">Passer au paiement</button></div></div>
+    <div class="note">Tu peux modifier le type, retirer une matière ou réduire ta commande si le total est trop élevé.</div>`;
+}
+function setType(i,t){state.cart[i].type=t;renderCart();}
+function removeItem(i){state.cart.splice(i,1);renderCart();renderNav();}
+
+/* ---------- PAIEMENT ---------- */
+const PAYS=[{k:'Orange Money',c:'#ff7900',i:'OM'},{k:'MTN Mobile Money',c:'#ffcc00',i:'MTN'},{k:'Carte bancaire',c:'#1f6b41',i:'💳'},{k:'Cryptomonnaie',c:'#3a3a55',i:'₿'}];
+function renderPayment(){
+  if(!state.cart.length){navigate('cart');return;}
+  document.getElementById('payGrid').innerHTML=PAYS.map(p=>`<div class="pay-opt ${state.payMethod===p.k?'sel':''}" onclick="pickPay('${p.k}')">
+    <span class="ic" style="background:${p.c};color:${p.i==='MTN'?'#1a2421':'#fff'}">${p.i}</span> ${p.k}</div>`).join('');
+  if(state.payMethod) renderPaySummary();
+}
+function pickPay(k){state.payMethod=k;renderPayment();renderPaySummary();}
+function renderPaySummary(){
+  const box=document.getElementById('paySummary');box.style.display='block';
+  const items=state.cart.map((it,i)=>`${i+1}. ${it.matiere} — ${it.type==='simple'?'Épreuve simple':'Épreuve avec corrigé'} — ${PRICES[it.type].toLocaleString('fr-FR')} FCFA`).join('<br>');
+  box.innerHTML=`<h3>Résumé de la commande</h3>
+    <p><b>Client :</b> ${state.user.name}<br><b>Réception :</b> ${state.reception.phone}<br><b>Niveau :</b> ${state.level||'—'}<br><b>Moyen de paiement :</b> ${state.payMethod}</p>
+    <div style="margin:10px 0">${items}</div>
+    <div class="total">Total : ${cartTotal().toLocaleString('fr-FR')} FCFA</div>
+    <button class="btn-primary" style="width:100%;margin-top:16px" onclick="confirmOrder()">Confirmer la commande</button>`;
+}
+
+/* ---------- CONFIRMATION + WHATSAPP ---------- */
+async function confirmOrder(){
+  try{
+    const d=await api('/api/orders',{method:'POST',body:{level:state.level,serie:state.serie,items:state.cart,payMethod:state.payMethod}});
+    const date=new Date().toLocaleString('fr-FR');
+    const itemsTxt=d.items.map((it,i)=>`${i+1}. ${it.matiere} — ${it.type==='simple'?'Épreuve simple':'Épreuve avec corrigé'} — ${PRICES[it.type]} FCFA`).join('\n');
+    const msg=`Nouvelle commande Examen Bachor
+
+Nom du client : ${state.user.name}
+Numéro WhatsApp du client : ${state.user.phone}
+Numéro de réception des épreuves : ${state.reception.phone}
+Numéro secondaire : ${state.reception.phone2||'—'}
+Niveau : ${state.level||'—'}
+Série : ${state.serie||'—'}
+
+Épreuves sélectionnées :
+${itemsTxt}
+
+Montant total : ${d.total} FCFA
+Moyen de paiement choisi : ${state.payMethod}
+Référence commande : ${d.ref}
+Date : ${date}
+
+Message du client :
+Je souhaite confirmer ma commande et recevoir mes épreuves après paiement.`;
+    const url=`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('confRef').innerHTML=`Référence : <b>${d.ref}</b> · Total : <b>${d.total.toLocaleString('fr-FR')} FCFA</b>`;
+    document.getElementById('waBtn').onclick=()=>window.open(url,'_blank');
+    state.cart=[];state.payMethod=null;
+    navigate('confirm');renderNav();
+  }catch(err){alert(err.message);}
+}
+
+/* ---------- HISTORIQUE ---------- */
+function statusBadge(s){const map={'En attente de paiement':'b-wait','Paiement confirme':'b-pay','Epreuves envoyees':'b-sent','Commande terminee':'b-done','Commande annulee':'b-cancel'};return `<span class="badge ${map[s]||'b-wait'}">${s}</span>`;}
+async function renderHistory(){
+  const w=document.getElementById('historyWrap');
+  if(!state.user){w.innerHTML='<div class="card empty">Connecte-toi pour voir ton historique.</div>';return;}
+  w.innerHTML='<div class="card empty">Chargement…</div>';
+  try{
+    const list=await api('/api/orders');
+    if(!list.length){w.innerHTML='<div class="card empty">Aucune commande pour le moment.</div>';return;}
+    w.innerHTML=list.map(o=>`<div class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <div><b>${o.ref}</b><br><small style="color:var(--muted)">${new Date(o.created_at).toLocaleString('fr-FR')}</small></div>${statusBadge(o.status)}</div>
+      <div style="margin-top:10px">${o.items.map(it=>`${it.matiere} — ${it.type==='simple'?'simple':'corrigé'}`).join(' · ')}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px"><span style="color:var(--muted)">Paiement : ${o.pay_method||'—'}</span><b>${Number(o.total).toLocaleString('fr-FR')} FCFA</b></div>
+    </div>`).join('');
+  }catch(err){w.innerHTML='<div class="card empty">'+err.message+'</div>';}
+}
+
+/* ---------- ADMIN ---------- */
+async function adminLogin(){
+  const e=document.getElementById('ad_err');e.textContent='';
+  try{
+    const d=await api('/api/admin/login',{method:'POST',body:{user:val('ad_user'),pass:val('ad_pass')}});
+    ADMIN_TOKEN=d.token; localStorage.setItem('eb_admin',ADMIN_TOKEN);
+    document.getElementById('ad_pass').value='';
+    navigate('admin');
+  }catch(err){e.textContent=err.message;}
+}
+async function loadAdmin(){
+  if(!ADMIN_TOKEN){navigate('adminLogin');return;}
+  try{
+    const [data,stats]=await Promise.all([api('/api/admin/orders',{admin:true}),api('/api/admin/stats',{admin:true})]);
+    state.adminData=data;
+    document.getElementById('adminStats').innerHTML=`
+      <div class="stat"><div class="n">${Number(stats.day).toLocaleString('fr-FR')} F</div><div class="l">Revenus du jour</div></div>
+      <div class="stat"><div class="n">${Number(stats.month).toLocaleString('fr-FR')} F</div><div class="l">Revenus du mois</div></div>
+      <div class="stat"><div class="n">${Number(stats.total).toLocaleString('fr-FR')} F</div><div class="l">Revenus totaux</div></div>`;
+    document.getElementById('adminUsers').innerHTML=data.users.length?`<table><thead><tr><th>Nom</th><th>WhatsApp</th><th>E-mail</th></tr></thead><tbody>
+      ${data.users.map(u=>`<tr><td>${u.name}</td><td>${u.phone}</td><td>${u.email||'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun utilisateur.</div>';
+    renderAdminFilter();
+  }catch(err){
+    if(/refus|invalide|connect/i.test(err.message)){ADMIN_TOKEN=null;localStorage.removeItem('eb_admin');navigate('adminLogin');return;}
+    document.getElementById('adminOrders').innerHTML='<div class="empty">'+err.message+'</div>';
+  }
+}
+function renderAdminFilter(){
+  if(!state.adminData) return;
+  const q=(val('ad_search')||'').toLowerCase();
+  const list=state.adminData.orders.filter(o=>!q||(o.user_name||'').toLowerCase().includes(q)||(o.user_phone||'').includes(q)||(o.reception_phone||'').includes(q));
+  const statuses=['En attente de paiement','Paiement confirme','Epreuves envoyees','Commande terminee','Commande annulee'];
+  document.getElementById('adminOrders').innerHTML=list.length?`<table><thead><tr><th>Réf / Date</th><th>Client</th><th>WhatsApp</th><th>Matières</th><th>Total</th><th>Statut</th></tr></thead><tbody>
+    ${list.map(o=>`<tr>
+      <td><b>${o.ref}</b><br><small style="color:var(--muted)">${new Date(o.created_at).toLocaleString('fr-FR')}</small></td>
+      <td>${o.user_name}</td>
+      <td>${o.reception_phone}${o.reception_phone2?'<br><small>'+o.reception_phone2+'</small>':''}</td>
+      <td><small>${o.items.map(it=>it.matiere+' ('+(it.type==='simple'?'S':'C')+')').join(', ')}</small></td>
+      <td><b>${Number(o.total).toLocaleString('fr-FR')} F</b></td>
+      <td><select onchange="setStatus('${o.ref}',this.value)">${statuses.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+    </tr>`).join('')}</tbody></table>`:'<div class="empty">Aucune commande.</div>';
+}
+async function setStatus(ref,status){
+  try{ await api('/api/admin/orders/'+ref,{method:'PATCH',admin:true,body:{status}}); loadAdmin(); }
+  catch(err){alert(err.message);}
+}
+
+/* ---------- UTIL + RESTAURATION SESSION ---------- */
+function val(id){return document.getElementById(id).value.trim();}
+async function restore(){
+  if(TOKEN){ try{ const d=await api('/api/me'); state.user=d.user; state.reception=d.reception; }catch(e){ TOKEN=null; localStorage.removeItem('eb_token'); } }
+  renderNav();
+}
+restore();
+</script>
+</body>
+</html>
