@@ -6,7 +6,8 @@
 <title>Examen Bachor — Plateforme d'épreuves</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&display=swap"></noscript>
 <style>
   :root{
     --green:#0f3d3e;--green-700:#0c302f;--green-300:#2f6b69;--gold:#e0a458;--gold-deep:#c9863a;
@@ -21,7 +22,7 @@
     color:var(--ink);line-height:1.55;min-height:100vh;}
   h1,h2,h3{font-family:"Bricolage Grotesque",serif;line-height:1.05;margin:0 0 .4em}
   .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
   .navin{display:flex;align-items:center;gap:14px;height:64px}
   .logo{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:800;font-family:"Bricolage Grotesque";font-size:1.18rem;color:var(--green)}
   .logo .dot{width:30px;height:30px;border-radius:9px;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:.95rem;box-shadow:var(--shadow)}
@@ -246,8 +247,11 @@
 <script>
 const ADMIN_WHATSAPP = "18145936943"; // +1 (814) 593-6943
 const PRICES = { simple:1700, corrige:2100 };
-let TOKEN = localStorage.getItem('eb_token') || null;
-let ADMIN_TOKEN = localStorage.getItem('eb_admin') || null;
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+let TOKEN = lsGet('eb_token') || null;
+let ADMIN_TOKEN = lsGet('eb_admin') || null;
 const state = { user:null, reception:null, level:null, serie:null, cart:[], payMethod:null, adminData:null };
 
 /* ---------- API ---------- */
@@ -307,7 +311,7 @@ async function doSignup(){
   if(p!==p2){e.textContent='Les mots de passe ne correspondent pas.';return;}
   try{
     const d=await api('/api/register',{method:'POST',body:{name,phone,password:p,email}});
-    TOKEN=d.token; localStorage.setItem('eb_token',TOKEN); state.user=d.user; state.reception=null;
+    TOKEN=d.token; lsSet('eb_token',TOKEN); state.user=d.user; state.reception=null;
     navigate('reception');
   }catch(err){e.textContent=err.message;}
 }
@@ -316,13 +320,13 @@ async function doLogin(){
   const identifier=val('lg_id'),password=val('lg_pass');
   try{
     const d=await api('/api/login',{method:'POST',body:{identifier,password}});
-    TOKEN=d.token; localStorage.setItem('eb_token',TOKEN); state.user=d.user; state.reception=d.reception;
+    TOKEN=d.token; lsSet('eb_token',TOKEN); state.user=d.user; state.reception=d.reception;
     document.getElementById('lg_pass').value='';
     navigate(state.reception?'level':'reception');
   }catch(err){e.textContent=err.message;}
 }
 function forgot(){alert("Récupération du mot de passe : contacte l'administrateur par WhatsApp pour réinitialiser ton accès.");}
-function logout(){TOKEN=null;state.user=null;state.reception=null;state.cart=[];localStorage.removeItem('eb_token');navigate('home');}
+function logout(){TOKEN=null;state.user=null;state.reception=null;state.cart=[];lsDel('eb_token');navigate('home');}
 async function saveReception(){
   const e=document.getElementById('rc_err');e.textContent='';
   const name=val('rc_name'),phone=val('rc_phone'),phone2=val('rc_phone2'),ok=document.getElementById('rc_accept').checked;
@@ -470,7 +474,7 @@ async function adminLogin(){
   const e=document.getElementById('ad_err');e.textContent='';
   try{
     const d=await api('/api/admin/login',{method:'POST',body:{user:val('ad_user'),pass:val('ad_pass')}});
-    ADMIN_TOKEN=d.token; localStorage.setItem('eb_admin',ADMIN_TOKEN);
+    ADMIN_TOKEN=d.token; lsSet('eb_admin',ADMIN_TOKEN);
     document.getElementById('ad_pass').value='';
     navigate('admin');
   }catch(err){e.textContent=err.message;}
@@ -488,7 +492,7 @@ async function loadAdmin(){
       ${data.users.map(u=>`<tr><td>${u.name}</td><td>${u.phone}</td><td>${u.email||'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun utilisateur.</div>';
     renderAdminFilter();
   }catch(err){
-    if(/refus|invalide|connect/i.test(err.message)){ADMIN_TOKEN=null;localStorage.removeItem('eb_admin');navigate('adminLogin');return;}
+    if(/refus|invalide|connect/i.test(err.message)){ADMIN_TOKEN=null;lsDel('eb_admin');navigate('adminLogin');return;}
     document.getElementById('adminOrders').innerHTML='<div class="empty">'+err.message+'</div>';
   }
 }
@@ -515,7 +519,7 @@ async function setStatus(ref,status){
 /* ---------- UTIL + RESTAURATION SESSION ---------- */
 function val(id){return document.getElementById(id).value.trim();}
 async function restore(){
-  if(TOKEN){ try{ const d=await api('/api/me'); state.user=d.user; state.reception=d.reception; }catch(e){ TOKEN=null; localStorage.removeItem('eb_token'); } }
+  if(TOKEN){ try{ const d=await api('/api/me'); state.user=d.user; state.reception=d.reception; }catch(e){ TOKEN=null; lsDel('eb_token'); } }
   renderNav();
 }
 restore();
